@@ -1,0 +1,492 @@
+@[reducible] def PartialComb.Row : Type :=
+ℤ → ℤ
+def PartialComb.NN : PartialComb.Row → Prop :=
+fun a => ∀ (i : ℤ), 0 ≤ a i
+def PartialComb.Live : PartialComb.Row → Prop :=
+fun a => ∃ i, 0 < a i
+def PartialComb.L : PartialComb.Row → PartialComb.Row :=
+fun a i => a (i - 1)
+def PartialComb.mulRow : ℤ → PartialComb.Row → PartialComb.Row :=
+fun t a i => t * a i
+def PartialComb.Before : PartialComb.Row → PartialComb.Row → Prop :=
+fun a b => ∀ (i j : ℤ), i < j → a j * b i ≤ a i * b j
+def PartialComb.minor : PartialComb.Row → PartialComb.Row → ℤ → ℤ :=
+fun a b k => a k * b (k + 1) - a (k + 1) * b k
+def PartialComb.stepRow : ℤ → PartialComb.Row → PartialComb.Row :=
+fun t f => f + PartialComb.mulRow t (PartialComb.L f)
+PartialComb.remainder (u w : PartialComb.Row) (k : ℤ) :
+  have f := u + PartialComb.L w;
+  PartialComb.minor f (PartialComb.L (PartialComb.L f)) k - PartialComb.minor (PartialComb.L u) (PartialComb.L f) k =
+    w (k - 1 - 1) * f k - w k * f (k - 1 - 1) + PartialComb.minor u (PartialComb.L (PartialComb.L f)) k
+'PartialComb.remainder' depends on axioms: [propext]
+PartialComb.splitStep (f u : PartialComb.Row) (q t k : ℤ) :
+  have p := PartialComb.stepRow t f;
+  PartialComb.minor p (PartialComb.L (PartialComb.mulRow q p + u)) k =
+    q * PartialComb.minor f (PartialComb.L f) k + PartialComb.minor f (PartialComb.L u) k +
+        t *
+          (q * PartialComb.minor f (PartialComb.L (PartialComb.L f)) k -
+            PartialComb.minor (PartialComb.L u) (PartialComb.L f) k) +
+      q * t ^ 2 * PartialComb.minor f (PartialComb.L f) (k - 1)
+'PartialComb.splitStep' depends on axioms: [propext, Quot.sound]
+PartialComb.NN.shift {a : PartialComb.Row} (ha : PartialComb.NN a) : PartialComb.NN (PartialComb.L a)
+'PartialComb.NN.shift' does not depend on any axioms
+PartialComb.NN.add {a b : PartialComb.Row} (ha : PartialComb.NN a) (hb : PartialComb.NN b) : PartialComb.NN (a + b)
+'PartialComb.NN.add' depends on axioms: [propext]
+PartialComb.NN.scale {a : PartialComb.Row} (ha : PartialComb.NN a) {t : ℤ} (ht : 0 ≤ t) :
+  PartialComb.NN (PartialComb.mulRow t a)
+'PartialComb.NN.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Live.shift {a : PartialComb.Row} (ha : PartialComb.Live a) : PartialComb.Live (PartialComb.L a)
+'PartialComb.Live.shift' depends on axioms: [propext]
+PartialComb.Before.refl (x : PartialComb.Row) : x ≼ₚ x
+'PartialComb.Before.refl' depends on axioms: [propext]
+PartialComb.Before.shift {a b : PartialComb.Row} (h : a ≼ₚ b) : PartialComb.L a ≼ₚ PartialComb.L b
+'PartialComb.Before.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Before.minor_nn {a b : PartialComb.Row} (h : a ≼ₚ b) (k : ℤ) : 0 ≤ PartialComb.minor a b k
+'PartialComb.Before.minor_nn' depends on axioms: [propext, Quot.sound]
+PartialComb.Before.add_right {a b c : PartialComb.Row} (h : a ≼ₚ b) (g : a ≼ₚ c) : a ≼ₚ b + c
+'PartialComb.Before.add_right' depends on axioms: [propext, Quot.sound]
+PartialComb.Before.add_left {a b c : PartialComb.Row} (h : a ≼ₚ c) (g : b ≼ₚ c) : a + b ≼ₚ c
+'PartialComb.Before.add_left' depends on axioms: [propext, Quot.sound]
+PartialComb.Before.scale_left {a b : PartialComb.Row} (h : a ≼ₚ b) {t : ℤ} (ht : 0 ≤ t) : PartialComb.mulRow t a ≼ₚ b
+'PartialComb.Before.scale_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Before.scale_right {a b : PartialComb.Row} (h : a ≼ₚ b) {t : ℤ} (ht : 0 ≤ t) : a ≼ₚ PartialComb.mulRow t b
+'PartialComb.Before.scale_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Before.trans {a b c : PartialComb.Row} (h : a ≼ₚ b) (g : b ≼ₚ c) (ha : PartialComb.NN a)
+  (hc : PartialComb.NN c) (hb : PartialComb.Live b) : a ≼ₚ c
+'PartialComb.Before.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.before_of_adjacent {a b : PartialComb.Row} (ha : PartialComb.NN a) (hb : PartialComb.NN b)
+  (hl : a ≼ₚ PartialComb.L a) (supp : ∀ (i : ℤ), 0 < b i → 0 < a (i - 1))
+  (adj : ∀ (i : ℤ), 0 ≤ PartialComb.minor a b i) : a ≼ₚ b
+'PartialComb.before_of_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.tooth_term {u w : PartialComb.Row} {q : ℤ} (hq : 1 ≤ q) (hwf : w ≼ₚ u + PartialComb.L w)
+  (hu2 : u ≼ₚ PartialComb.L (PartialComb.L (u + PartialComb.L w)))
+  (hf2 : u + PartialComb.L w ≼ₚ PartialComb.L (PartialComb.L (u + PartialComb.L w))) (k : ℤ) :
+  have f := u + PartialComb.L w;
+  0 ≤
+    q * PartialComb.minor f (PartialComb.L (PartialComb.L f)) k -
+      PartialComb.minor (PartialComb.L u) (PartialComb.L f) k
+'PartialComb.tooth_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure PartialComb.Good (u w : PartialComb.Row) : Prop
+number of parameters: 2
+fields:
+  PartialComb.Good.nu : PartialComb.NN u
+  PartialComb.Good.nw : PartialComb.NN w
+  PartialComb.Good.up : 0 < u 0
+  PartialComb.Good.wp : 0 < w 0
+  PartialComb.Good.wu : w ≼ₚ u
+  PartialComb.Good.uw : u ≼ₚ PartialComb.L w
+constructor:
+  PartialComb.Good.mk {u w : PartialComb.Row} (nu : PartialComb.NN u) (nw : PartialComb.NN w) (up : 0 < u 0)
+    (wp : 0 < w 0) (wu : w ≼ₚ u) (uw : u ≼ₚ PartialComb.L w) : PartialComb.Good u w
+PartialComb.Good.liveU {u w : PartialComb.Row} (g : PartialComb.Good u w) : PartialComb.Live u
+'PartialComb.Good.liveU' does not depend on any axioms
+PartialComb.Good.liveW {u w : PartialComb.Row} (g : PartialComb.Good u w) : PartialComb.Live w
+'PartialComb.Good.liveW' does not depend on any axioms
+PartialComb.Good.lcU {u w : PartialComb.Row} (g : PartialComb.Good u w) : u ≼ₚ PartialComb.L u
+'PartialComb.Good.lcU' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Good.uf {u w : PartialComb.Row} (g : PartialComb.Good u w) : u ≼ₚ u + PartialComb.L w
+'PartialComb.Good.uf' depends on axioms: [propext, Quot.sound]
+PartialComb.Good.fl {u w : PartialComb.Row} (g : PartialComb.Good u w) : u + PartialComb.L w ≼ₚ PartialComb.L u
+'PartialComb.Good.fl' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Good.nf {u w : PartialComb.Row} (g : PartialComb.Good u w) : PartialComb.NN (u + PartialComb.L w)
+'PartialComb.Good.nf' depends on axioms: [propext]
+PartialComb.Good.liveF {u w : PartialComb.Row} (g : PartialComb.Good u w) : PartialComb.Live (u + PartialComb.L w)
+'PartialComb.Good.liveF' depends on axioms: [propext]
+PartialComb.Good.lcF {u w : PartialComb.Row} (g : PartialComb.Good u w) :
+  u + PartialComb.L w ≼ₚ PartialComb.L (u + PartialComb.L w)
+'PartialComb.Good.lcF' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Good.step_adj {u w : PartialComb.Row} (g : PartialComb.Good u w) {q t : ℤ} (hq : 1 ≤ q) (ht : 0 ≤ t)
+  (k : ℤ) :
+  have p := PartialComb.stepRow t (u + PartialComb.L w);
+  0 ≤ PartialComb.minor p (PartialComb.L (PartialComb.mulRow q p + u)) k
+'PartialComb.Good.step_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Good.step {u w : PartialComb.Row} (g : PartialComb.Good u w) {q t : ℤ} (hq : 1 ≤ q) (ht : 0 ≤ t) :
+  have p := PartialComb.stepRow t (u + PartialComb.L w);
+  PartialComb.Good p (PartialComb.mulRow q p + u)
+'PartialComb.Good.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PartialComb.delta : PartialComb.Row → ℤ → ℤ :=
+fun a j => a j ^ 2 - a (j - 1) * a (j + 1)
+def PartialComb.mixed : PartialComb.Row → PartialComb.Row → ℤ → ℤ :=
+fun a b j => 2 * a j * b j - a (j - 1) * b (j + 1) - b (j - 1) * a (j + 1)
+structure PartialComb.Separate (a b : PartialComb.Row) : Prop
+number of parameters: 2
+fields:
+  PartialComb.Separate.aa : a ≼ₚ PartialComb.L a
+  PartialComb.Separate.bb : b ≼ₚ PartialComb.L b
+  PartialComb.Separate.ab : a ≼ₚ PartialComb.L b
+  PartialComb.Separate.ba : b ≼ₚ PartialComb.L a
+constructor:
+  PartialComb.Separate.mk {a b : PartialComb.Row} (aa : a ≼ₚ PartialComb.L a) (bb : b ≼ₚ PartialComb.L b)
+    (ab : a ≼ₚ PartialComb.L b) (ba : b ≼ₚ PartialComb.L a) : PartialComb.Separate a b
+PartialComb.delta_minor (a : PartialComb.Row) (j : ℤ) : PartialComb.delta a j = PartialComb.minor a (PartialComb.L a) j
+'PartialComb.delta_minor' depends on axioms: [propext]
+PartialComb.mixed_minor (a b : PartialComb.Row) (j : ℤ) :
+  PartialComb.mixed a b j = PartialComb.minor a (PartialComb.L b) j + PartialComb.minor b (PartialComb.L a) j
+'PartialComb.mixed_minor' depends on axioms: [propext]
+PartialComb.delta_sum (a b : PartialComb.Row) (j : ℤ) :
+  PartialComb.delta (a + b) j = PartialComb.delta a j + PartialComb.delta b j + PartialComb.mixed a b j
+'PartialComb.delta_sum' depends on axioms: [propext]
+PartialComb.Separate.signs {a b : PartialComb.Row} (s : PartialComb.Separate a b) (j : ℤ) :
+  0 ≤ PartialComb.delta a j ∧ 0 ≤ PartialComb.delta b j ∧ 0 ≤ PartialComb.mixed a b j
+'PartialComb.Separate.signs' depends on axioms: [propext, Quot.sound]
+PartialComb.Separate.total {a b : PartialComb.Row} (s : PartialComb.Separate a b) (j : ℤ) :
+  0 ≤ PartialComb.delta (a + b) j
+'PartialComb.Separate.total' depends on axioms: [propext, Quot.sound]
+PartialComb.Good.separateStep {u w : PartialComb.Row} (g : PartialComb.Good u w) {t : ℤ} (ht : 0 ≤ t) :
+  PartialComb.Separate (PartialComb.stepRow t (u + PartialComb.L w)) (PartialComb.L u)
+'PartialComb.Good.separateStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PartialComb.unitRow : PartialComb.Row :=
+fun i => if i = 0 then 1 else 0
+PartialComb.unit_nn : PartialComb.NN PartialComb.unitRow
+'PartialComb.unit_nn' does not depend on any axioms
+PartialComb.unit_lc : PartialComb.unitRow ≼ₚ PartialComb.L PartialComb.unitRow
+'PartialComb.unit_lc' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure PartialComb.Valid (q : ℤ) (a b : PartialComb.Row) : Prop
+number of parameters: 3
+fields:
+  PartialComb.Valid.signs : PartialComb.Separate a b
+  PartialComb.Valid.comparison : ∃ v, b = PartialComb.L v ∧ PartialComb.Good a (PartialComb.mulRow q a + v)
+constructor:
+  PartialComb.Valid.mk {q : ℤ} {a b : PartialComb.Row} (signs : PartialComb.Separate a b)
+    (comparison : ∃ v, b = PartialComb.L v ∧ PartialComb.Good a (PartialComb.mulRow q a + v)) : PartialComb.Valid q a b
+PartialComb.initial {q t : ℤ} (hq : 1 ≤ q) (ht : 0 ≤ t) :
+  PartialComb.Valid q (PartialComb.stepRow t PartialComb.unitRow) (PartialComb.L PartialComb.unitRow)
+'PartialComb.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PartialComb.spineRow : ℤ → PartialComb.Row → PartialComb.Row → PartialComb.Row :=
+fun q a b => a + b + PartialComb.mulRow q (PartialComb.L a)
+PartialComb.spine_decomp (q : ℤ) (a b v : PartialComb.Row) (hv : b = PartialComb.L v) :
+  PartialComb.spineRow q a b = a + PartialComb.L (PartialComb.mulRow q a + v)
+'PartialComb.spine_decomp' depends on axioms: [propext, Quot.sound]
+PartialComb.Valid.next {q t : ℤ} {a b : PartialComb.Row} (s : PartialComb.Valid q a b) (hq : 1 ≤ q) (ht : 0 ≤ t) :
+  PartialComb.Valid q (PartialComb.stepRow t (PartialComb.spineRow q a b)) (PartialComb.L a)
+'PartialComb.Valid.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def PartialComb.Family : Type → Type :=
+fun α => Finset (Finset α)
+def PartialComb.slice : {α : Type} → PartialComb.Family α → ℤ → PartialComb.Family α :=
+fun {α} f k => {s ∈ f | ↑s.card = k}
+def PartialComb.counts : {α : Type} → PartialComb.Family α → PartialComb.Row :=
+fun {α} f k => ↑(Finset.card (PartialComb.slice f k))
+def PartialComb.miss : {α : Type} → [DecidableEq α] → PartialComb.Family α → α → PartialComb.Family α :=
+fun {α} [DecidableEq α] f v => {s ∈ f | v ∉ s}
+def PartialComb.hit : {α : Type} → [DecidableEq α] → PartialComb.Family α → α → PartialComb.Family α :=
+fun {α} [DecidableEq α] f v => {s ∈ f | v ∈ s}
+def PartialComb.fresh : {α : Type} → PartialComb.Family α → Finset α → Prop :=
+fun {α} f d => ∀ x ∈ d, ∀ s ∈ f, x ∉ s
+def PartialComb.pick : {α : Type} → [DecidableEq α] → PartialComb.Family α → Finset α → PartialComb.Family α :=
+fun {α} [DecidableEq α] f d => Finset.image (fun z => insert z.1 z.2) (d ×ˢ f)
+def PartialComb.extend : {α : Type} → [DecidableEq α] → PartialComb.Family α → α → Finset α → PartialComb.Family α :=
+fun {α} [DecidableEq α] f v d => f ∪ PartialComb.pick (PartialComb.miss f v) d
+PartialComb.mem_pick {α : Type} [DecidableEq α] {f : PartialComb.Family α} {d s : Finset α} :
+  s ∈ PartialComb.pick f d ↔ ∃ x ∈ d, ∃ z ∈ f, insert x z = s
+'PartialComb.mem_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.mem_miss {α : Type} [DecidableEq α] {f : PartialComb.Family α} {v : α} {s : Finset α} :
+  s ∈ PartialComb.miss f v ↔ s ∈ f ∧ v ∉ s
+'PartialComb.mem_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.mem_hit {α : Type} [DecidableEq α] {f : PartialComb.Family α} {v : α} {s : Finset α} :
+  s ∈ PartialComb.hit f v ↔ s ∈ f ∧ v ∈ s
+'PartialComb.mem_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.fresh.forMiss {α : Type} [DecidableEq α] {f : PartialComb.Family α} {d : Finset α} {v : α}
+  (h : PartialComb.fresh f d) : PartialComb.fresh (PartialComb.miss f v) d
+'PartialComb.fresh.forMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.fresh.sub {α : Type} {f : PartialComb.Family α} {d e : Finset α} (h : PartialComb.fresh f d) (he : e ⊆ d) :
+  PartialComb.fresh f e
+'PartialComb.fresh.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.decompose {α : Type} [DecidableEq α] (f : PartialComb.Family α) (v : α) :
+  PartialComb.counts f = PartialComb.counts (PartialComb.miss f v) + PartialComb.counts (PartialComb.hit f v)
+'PartialComb.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.fresh.forSlice {α : Type} {f : PartialComb.Family α} {d : Finset α} {k : ℤ} (h : PartialComb.fresh f d) :
+  PartialComb.fresh (PartialComb.slice f k) d
+'PartialComb.fresh.forSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.fresh.pick_inj {α : Type} [DecidableEq α] {f : PartialComb.Family α} {d : Finset α}
+  (h : PartialComb.fresh f d) : Set.InjOn (fun z => insert z.1 z.2) ↑(d ×ˢ f)
+'PartialComb.fresh.pick_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.fresh.pick_card {α : Type} [DecidableEq α] {f : PartialComb.Family α} {d : Finset α}
+  (h : PartialComb.fresh f d) : Finset.card (PartialComb.pick f d) = d.card * Finset.card f
+'PartialComb.fresh.pick_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.fresh.insert_size {α : Type} [DecidableEq α] {f : PartialComb.Family α} {d : Finset α} {x : α}
+  {s : Finset α} {k : ℤ} (h : PartialComb.fresh f d) (hx : x ∈ d) (hs : s ∈ f) :
+  ↑(insert x s).card = k ↔ ↑s.card = k - 1
+'PartialComb.fresh.insert_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.fresh.pick_slice {α : Type} [DecidableEq α] {f : PartialComb.Family α} {d : Finset α}
+  (h : PartialComb.fresh f d) (k : ℤ) :
+  PartialComb.slice (PartialComb.pick f d) k = PartialComb.pick (PartialComb.slice f (k - 1)) d
+'PartialComb.fresh.pick_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.fresh.pick_counts {α : Type} [DecidableEq α] {f : PartialComb.Family α} {d : Finset α}
+  (h : PartialComb.fresh f d) :
+  PartialComb.counts (PartialComb.pick f d) = PartialComb.mulRow (↑d.card) (PartialComb.L (PartialComb.counts f))
+'PartialComb.fresh.pick_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.fresh.disjoint {α : Type} [DecidableEq α] {f : PartialComb.Family α} {d : Finset α}
+  (h : PartialComb.fresh f d) (g : PartialComb.Family α) : Disjoint f (PartialComb.pick g d)
+'PartialComb.fresh.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.counts_union {α : Type} [DecidableEq α] {f g : PartialComb.Family α} (h : Disjoint f g) :
+  PartialComb.counts (f ∪ g) = PartialComb.counts f + PartialComb.counts g
+'PartialComb.counts_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.new_miss {α : Type} [DecidableEq α] {f : PartialComb.Family α} {d : Finset α} {x : α}
+  (h : PartialComb.fresh f (insert x d)) (hx : x ∉ d) (v : α) :
+  PartialComb.miss (PartialComb.extend f v (insert x d)) x = PartialComb.extend f v d
+'PartialComb.new_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.new_hit {α : Type} [DecidableEq α] {f : PartialComb.Family α} {d : Finset α} {x : α}
+  (h : PartialComb.fresh f (insert x d)) (v : α) :
+  PartialComb.hit (PartialComb.extend f v (insert x d)) x = PartialComb.pick (PartialComb.miss f v) {x}
+'PartialComb.new_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.pick_misses_old {α : Type} [DecidableEq α] {f : PartialComb.Family α} {d : Finset α} {v : α} {s : Finset α}
+  (hv : v ∉ d) (hs : s ∈ PartialComb.pick (PartialComb.miss f v) d) : v ∉ s
+'PartialComb.pick_misses_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.old_miss {α : Type} [DecidableEq α] {d : Finset α} {v : α} (f : PartialComb.Family α) (hv : v ∉ d) :
+  PartialComb.miss (PartialComb.extend f v d) v = PartialComb.miss f v ∪ PartialComb.pick (PartialComb.miss f v) d
+'PartialComb.old_miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.old_hit {α : Type} [DecidableEq α] {d : Finset α} {v : α} (f : PartialComb.Family α) (hv : v ∉ d) :
+  PartialComb.hit (PartialComb.extend f v d) v = PartialComb.hit f v
+'PartialComb.old_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.extend_counts {α : Type} [DecidableEq α] {f : PartialComb.Family α} {d : Finset α}
+  (h : PartialComb.fresh f d) (v : α) :
+  PartialComb.counts (PartialComb.extend f v d) =
+    PartialComb.spineRow (↑d.card) (PartialComb.counts (PartialComb.miss f v))
+      (PartialComb.counts (PartialComb.hit f v))
+'PartialComb.extend_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.new_counts {α : Type} [DecidableEq α] {f : PartialComb.Family α} {d : Finset α} {x : α}
+  (h : PartialComb.fresh f (insert x d)) (hx : x ∉ d) (v : α) :
+  PartialComb.counts (PartialComb.miss (PartialComb.extend f v (insert x d)) x) =
+      PartialComb.spineRow (↑d.card) (PartialComb.counts (PartialComb.miss f v))
+        (PartialComb.counts (PartialComb.hit f v)) ∧
+    PartialComb.counts (PartialComb.hit (PartialComb.extend f v (insert x d)) x) =
+      PartialComb.L (PartialComb.counts (PartialComb.miss f v))
+'PartialComb.new_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.old_counts {α : Type} [DecidableEq α] {f : PartialComb.Family α} {d : Finset α} {v : α}
+  (h : PartialComb.fresh f d) (hv : v ∉ d) :
+  PartialComb.counts (PartialComb.miss (PartialComb.extend f v d) v) =
+      PartialComb.stepRow (↑d.card) (PartialComb.counts (PartialComb.miss f v)) ∧
+    PartialComb.counts (PartialComb.hit (PartialComb.extend f v d) v) = PartialComb.counts (PartialComb.hit f v)
+'PartialComb.old_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure PartialComb.Net (α : Type) : Type
+number of parameters: 1
+fields:
+  PartialComb.Net.pts : Finset α
+  PartialComb.Net.edges : Finset (Finset α)
+  PartialComb.Net.bounded : ∀ e ∈ self.edges, e ⊆ self.pts
+constructor:
+  PartialComb.Net.mk {α : Type} (pts : Finset α) (edges : Finset (Finset α)) (bounded : ∀ e ∈ edges, e ⊆ pts) :
+    PartialComb.Net α
+def PartialComb.Net.faces : {α : Type} → [DecidableEq α] → PartialComb.Net α → PartialComb.Family α :=
+fun {α} [DecidableEq α] g => {s ∈ g.pts.powerset | ∀ e ∈ g.edges, (s ∩ e).card ≤ 1}
+def PartialComb.Net.join : {α : Type} → [DecidableEq α] → PartialComb.Net α → α → Finset α → PartialComb.Net α :=
+fun {α} [DecidableEq α] g v d => { pts := g.pts ∪ insert v d, edges := insert (insert v d) g.edges, bounded := ⋯ }
+PartialComb.Net.mem_faces {α : Type} [DecidableEq α] {g : PartialComb.Net α} {s : Finset α} :
+  s ∈ g.faces ↔ s ⊆ g.pts ∧ ∀ e ∈ g.edges, (s ∩ e).card ≤ 1
+'PartialComb.Net.mem_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Net.join_iff {α : Type} [DecidableEq α] {g : PartialComb.Net α} {d s : Finset α} {v : α} (hv : v ∈ g.pts) :
+  s ∈ (g.join v d).faces ↔ s ⊆ g.pts ∪ d ∧ (s ∩ insert v d).card ≤ 1 ∧ ∀ e ∈ g.edges, (s ∩ e).card ≤ 1
+'PartialComb.Net.join_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Net.fresh_faces {α : Type} [DecidableEq α] {g : PartialComb.Net α} {d : Finset α} (hd : Disjoint d g.pts) :
+  PartialComb.fresh g.faces d
+'PartialComb.Net.fresh_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Net.erase_new {α : Type} [DecidableEq α] {g : PartialComb.Net α} {d s : Finset α} {v x : α} (hv : v ∈ g.pts)
+  (hd : Disjoint d g.pts) (h : s ∈ (g.join v d).faces) (hx : x ∈ d) (hxs : x ∈ s) :
+  s.erase x ∈ PartialComb.miss g.faces v
+'PartialComb.Net.erase_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Net.old_stays {α : Type} [DecidableEq α] {g : PartialComb.Net α} {d s : Finset α} {v : α} (hv : v ∈ g.pts)
+  (hd : Disjoint d g.pts) (hs : s ∈ g.faces) : s ∈ (g.join v d).faces
+'PartialComb.Net.old_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Net.insert_new {α : Type} [DecidableEq α] {g : PartialComb.Net α} {d s : Finset α} {v x : α}
+  (hv : v ∈ g.pts) (hd : Disjoint d g.pts) (hx : x ∈ d) (hs : s ∈ PartialComb.miss g.faces v) :
+  insert x s ∈ (g.join v d).faces
+'PartialComb.Net.insert_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Net.faces_join {α : Type} [DecidableEq α] {g : PartialComb.Net α} {d : Finset α} {v : α} (hv : v ∈ g.pts)
+  (hd : Disjoint d g.pts) : (g.join v d).faces = PartialComb.extend g.faces v d
+'PartialComb.Net.faces_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive PartialComb.Vertex : Type
+number of parameters: 0
+constructors:
+PartialComb.Vertex.joint : ℕ → PartialComb.Vertex
+PartialComb.Vertex.inner : ℕ → ℕ → PartialComb.Vertex
+PartialComb.Vertex.tip : ℕ → ℕ → PartialComb.Vertex
+def PartialComb.core : ℕ → ℕ → Finset PartialComb.Vertex :=
+fun ℓ i => Finset.image (PartialComb.Vertex.inner i) (Finset.range (ℓ - 2))
+def PartialComb.leaves : ℕ → ℕ → Finset PartialComb.Vertex :=
+fun ℓ i => Finset.image (PartialComb.Vertex.tip i) (Finset.range (ℓ - 1))
+def PartialComb.spineEdge : ℕ → ℕ → Finset PartialComb.Vertex :=
+fun ℓ k => insert (PartialComb.Vertex.joint k) (insert (PartialComb.Vertex.joint (k + 1)) (PartialComb.core ℓ (k + 1)))
+def PartialComb.toothEdge : ℕ → ℕ → Finset PartialComb.Vertex :=
+fun ℓ i => insert (PartialComb.Vertex.joint i) (PartialComb.leaves ℓ i)
+def PartialComb.vertices : ℕ → ℕ → Finset ℕ → Finset PartialComb.Vertex :=
+fun n ℓ S =>
+  (Finset.image PartialComb.Vertex.joint (Finset.range (n + 1)) ∪
+      (Finset.range n).biUnion fun k => PartialComb.core ℓ (k + 1)) ∪
+    {x ∈ Finset.range (n + 1) | x ∈ S}.biUnion (PartialComb.leaves ℓ)
+def PartialComb.edges : ℕ → ℕ → Finset ℕ → Finset (Finset PartialComb.Vertex) :=
+fun n ℓ S =>
+  Finset.image (PartialComb.spineEdge ℓ) (Finset.range n) ∪
+    Finset.image (PartialComb.toothEdge ℓ) ({x ∈ Finset.range (n + 1) | x ∈ S})
+def PartialComb.count : ℕ → ℕ → Finset ℕ → ℕ → ℕ :=
+fun n ℓ S j =>
+  {z ∈ (PartialComb.vertices n ℓ S).powerset | z.card = j ∧ ∀ e ∈ PartialComb.edges n ℓ S, (z ∩ e).card ≤ 1}.card
+def PartialComb.seed : PartialComb.Net PartialComb.Vertex :=
+{ pts := {PartialComb.Vertex.joint 0}, edges := ∅, bounded := PartialComb.seed._proof_1 }
+def PartialComb.adorn : ℕ → Finset ℕ → ℕ → PartialComb.Net PartialComb.Vertex → PartialComb.Net PartialComb.Vertex :=
+fun ℓ S i g => if i ∈ S then g.join (PartialComb.Vertex.joint i) (PartialComb.leaves ℓ i) else g
+def PartialComb.appendSpine : ℕ → ℕ → PartialComb.Net PartialComb.Vertex → PartialComb.Net PartialComb.Vertex :=
+fun ℓ n g =>
+  g.join (PartialComb.Vertex.joint n) (insert (PartialComb.Vertex.joint (n + 1)) (PartialComb.core ℓ (n + 1)))
+def PartialComb.prefixNet : ℕ → Finset ℕ → ℕ → PartialComb.Net PartialComb.Vertex :=
+fun ℓ S x => Nat.brecOn x (PartialComb.prefixNet._f ℓ S)
+PartialComb.card_core (ℓ i : ℕ) : (PartialComb.core ℓ i).card = ℓ - 2
+'PartialComb.card_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.card_leaves (ℓ i : ℕ) : (PartialComb.leaves ℓ i).card = ℓ - 1
+'PartialComb.card_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.joint_mem (n ℓ : ℕ) (S : Finset ℕ) : PartialComb.Vertex.joint n ∈ PartialComb.vertices n ℓ S
+'PartialComb.joint_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.vertices_succ (n ℓ : ℕ) (S : Finset ℕ) :
+  PartialComb.vertices (n + 1) ℓ S =
+    PartialComb.vertices n ℓ S ∪ insert (PartialComb.Vertex.joint (n + 1)) (PartialComb.core ℓ (n + 1)) ∪
+      if n + 1 ∈ S then PartialComb.leaves ℓ (n + 1) else ∅
+'PartialComb.vertices_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.edges_succ (n ℓ : ℕ) (S : Finset ℕ) :
+  PartialComb.edges (n + 1) ℓ S =
+    insert (PartialComb.spineEdge ℓ n) (PartialComb.edges n ℓ S) ∪
+      if n + 1 ∈ S then {PartialComb.toothEdge ℓ (n + 1)} else ∅
+'PartialComb.edges_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.join_pts {g : PartialComb.Net PartialComb.Vertex} {v : PartialComb.Vertex} (hv : v ∈ g.pts)
+  (d : Finset PartialComb.Vertex) : (g.join v d).pts = g.pts ∪ d
+'PartialComb.join_pts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.adorn_pts {g : PartialComb.Net PartialComb.Vertex} {i : ℕ} (hv : PartialComb.Vertex.joint i ∈ g.pts) (ℓ : ℕ)
+  (S : Finset ℕ) : (PartialComb.adorn ℓ S i g).pts = g.pts ∪ if i ∈ S then PartialComb.leaves ℓ i else ∅
+'PartialComb.adorn_pts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.adorn_edges (g : PartialComb.Net PartialComb.Vertex) (i ℓ : ℕ) (S : Finset ℕ) :
+  (PartialComb.adorn ℓ S i g).edges = g.edges ∪ if i ∈ S then {PartialComb.toothEdge ℓ i} else ∅
+'PartialComb.adorn_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.last_joint (g : PartialComb.Net PartialComb.Vertex) (n ℓ : ℕ) :
+  PartialComb.Vertex.joint (n + 1) ∈ (PartialComb.appendSpine ℓ n g).pts
+'PartialComb.last_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.prefix_pts (n ℓ : ℕ) (S : Finset ℕ) : (PartialComb.prefixNet ℓ S n).pts = PartialComb.vertices n ℓ S
+'PartialComb.prefix_pts' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.prefix_edges (n ℓ : ℕ) (S : Finset ℕ) : (PartialComb.prefixNet ℓ S n).edges = PartialComb.edges n ℓ S
+'PartialComb.prefix_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.fresh_core (n ℓ : ℕ) (S : Finset ℕ) :
+  Disjoint (insert (PartialComb.Vertex.joint (n + 1)) (PartialComb.core ℓ (n + 1))) (PartialComb.prefixNet ℓ S n).pts
+'PartialComb.fresh_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.fresh_tooth (n ℓ : ℕ) (S : Finset ℕ) :
+  Disjoint (PartialComb.leaves ℓ (n + 1)) (PartialComb.appendSpine ℓ n (PartialComb.prefixNet ℓ S n)).pts
+'PartialComb.fresh_tooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.resume_count (n ℓ : ℕ) (S : Finset ℕ) (j : ℕ) :
+  PartialComb.counts (PartialComb.prefixNet ℓ S n).faces ↑j = ↑(PartialComb.count n ℓ S j)
+'PartialComb.resume_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PartialComb.A : PartialComb.Net PartialComb.Vertex → ℕ → PartialComb.Row :=
+fun g i => PartialComb.counts (PartialComb.miss g.faces (PartialComb.Vertex.joint i))
+def PartialComb.B : PartialComb.Net PartialComb.Vertex → ℕ → PartialComb.Row :=
+fun g i => PartialComb.counts (PartialComb.hit g.faces (PartialComb.Vertex.joint i))
+def PartialComb.tw : ℕ → Finset ℕ → ℕ → ℤ :=
+fun ℓ S i => if i ∈ S then ↑(ℓ - 1) else 0
+PartialComb.tw_nn (ℓ : ℕ) (S : Finset ℕ) (i : ℕ) : 0 ≤ PartialComb.tw ℓ S i
+'PartialComb.tw_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.seed_faces : PartialComb.seed.faces = {∅, {PartialComb.Vertex.joint 0}}
+'PartialComb.seed_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.seed_A : PartialComb.A PartialComb.seed 0 = PartialComb.unitRow
+'PartialComb.seed_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.seed_B : PartialComb.B PartialComb.seed 0 = PartialComb.L PartialComb.unitRow
+'PartialComb.seed_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.tooth_rows {g : PartialComb.Net PartialComb.Vertex} {ℓ i : ℕ} (S : Finset ℕ)
+  (hv : PartialComb.Vertex.joint i ∈ g.pts) (hd : Disjoint (PartialComb.leaves ℓ i) g.pts) :
+  PartialComb.A (PartialComb.adorn ℓ S i g) i = PartialComb.stepRow (PartialComb.tw ℓ S i) (PartialComb.A g i) ∧
+    PartialComb.B (PartialComb.adorn ℓ S i g) i = PartialComb.B g i
+'PartialComb.tooth_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.spine_rows (n ℓ : ℕ) (S : Finset ℕ) :
+  have g := PartialComb.prefixNet ℓ S n;
+  have h := PartialComb.appendSpine ℓ n g;
+  PartialComb.A h (n + 1) = PartialComb.spineRow (↑(ℓ - 2)) (PartialComb.A g n) (PartialComb.B g n) ∧
+    PartialComb.B h (n + 1) = PartialComb.L (PartialComb.A g n)
+'PartialComb.spine_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.base_rows (ℓ : ℕ) (S : Finset ℕ) :
+  PartialComb.A (PartialComb.prefixNet ℓ S 0) 0 = PartialComb.stepRow (PartialComb.tw ℓ S 0) PartialComb.unitRow ∧
+    PartialComb.B (PartialComb.prefixNet ℓ S 0) 0 = PartialComb.L PartialComb.unitRow
+'PartialComb.base_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.next_rows (n ℓ : ℕ) (S : Finset ℕ) :
+  have g := PartialComb.prefixNet ℓ S n;
+  have h := PartialComb.prefixNet ℓ S (n + 1);
+  PartialComb.A h (n + 1) =
+      PartialComb.stepRow (PartialComb.tw ℓ S (n + 1))
+        (PartialComb.spineRow (↑(ℓ - 2)) (PartialComb.A g n) (PartialComb.B g n)) ∧
+    PartialComb.B h (n + 1) = PartialComb.L (PartialComb.A g n)
+'PartialComb.next_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.valid_rows (n ℓ : ℕ) (S : Finset ℕ) (hℓ : 3 ≤ ℓ) :
+  PartialComb.Valid (↑(ℓ - 2)) (PartialComb.A (PartialComb.prefixNet ℓ S n) n)
+    (PartialComb.B (PartialComb.prefixNet ℓ S n) n)
+'PartialComb.valid_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.all_signs (n ℓ : ℕ) (S : Finset ℕ) (hℓ : 3 ≤ ℓ) (j : ℤ) :
+  have a := PartialComb.A (PartialComb.prefixNet ℓ S n) n;
+  have b := PartialComb.B (PartialComb.prefixNet ℓ S n) n;
+  0 ≤ PartialComb.delta a j ∧ 0 ≤ PartialComb.delta b j ∧ 0 ≤ PartialComb.mixed a b j
+'PartialComb.all_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.delta_faces (n ℓ : ℕ) (S : Finset ℕ) (hℓ : 3 ≤ ℓ) (j : ℤ) :
+  0 ≤ PartialComb.delta (PartialComb.counts (PartialComb.prefixNet ℓ S n).faces) j
+'PartialComb.delta_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.log_concave (n ℓ : ℕ) (S : Finset ℕ) (hℓ : 3 ≤ ℓ) (j : ℕ) (hj : 1 ≤ j) :
+  PartialComb.count n ℓ S (j - 1) * PartialComb.count n ℓ S (j + 1) ≤ PartialComb.count n ℓ S j ^ 2
+'PartialComb.log_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.task26 (n ℓ : ℕ) (_hn : 1 ≤ n) (hℓ : 3 ≤ ℓ) (S : Finset ℕ) (_hS : S ⊆ Finset.range (n + 1)) (j : ℕ)
+  (hj : 1 ≤ j) (_interior : ∃ t, j < t ∧ 0 < PartialComb.count n ℓ S t) :
+  PartialComb.count n ℓ S j ^ 2 ≥ PartialComb.count n ℓ S (j - 1) * PartialComb.count n ℓ S (j + 1)
+'PartialComb.task26' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure PartialComb.Band (a : PartialComb.Row) (m : ℤ) : Prop
+number of parameters: 2
+fields:
+  PartialComb.Band.top : 0 ≤ m
+  PartialComb.Band.nn : PartialComb.NN a
+  PartialComb.Band.pos : ∀ (k : ℤ), 0 < a k ↔ 0 ≤ k ∧ k ≤ m
+constructor:
+  PartialComb.Band.mk {a : PartialComb.Row} {m : ℤ} (top : 0 ≤ m) (nn : PartialComb.NN a)
+    (pos : ∀ (k : ℤ), 0 < a k ↔ 0 ≤ k ∧ k ≤ m) : PartialComb.Band a m
+def PartialComb.height : ℕ → Finset ℕ → ℤ :=
+fun n S => ↑n + ↑{x ∈ Finset.range (n + 1) | x ∈ S}.card
+def PartialComb.flag : ℕ → Finset ℕ → ℤ :=
+fun i S => if i ∈ S then 1 else 0
+PartialComb.height_zero (S : Finset ℕ) : PartialComb.height 0 S = PartialComb.flag 0 S
+'PartialComb.height_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.height_step (n : ℕ) (S : Finset ℕ) :
+  PartialComb.height (n + 1) S = PartialComb.height n S + 1 + PartialComb.flag (n + 1) S
+'PartialComb.height_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.band_unit : PartialComb.Band PartialComb.unitRow 0
+'PartialComb.band_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.sum_pos {x y : ℤ} (hx : 0 ≤ x) (hy : 0 ≤ y) : 0 < x + y ↔ 0 < x ∨ 0 < y
+'PartialComb.sum_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Band.grow {a : PartialComb.Row} {m t : ℤ} (ha : PartialComb.Band a m) (ht : 0 < t) :
+  PartialComb.Band (PartialComb.stepRow t a) (m + 1)
+'PartialComb.Band.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Band.tooth {a : PartialComb.Row} {m : ℤ} {ℓ : ℕ} (ha : PartialComb.Band a m) (hℓ : 3 ≤ ℓ) (S : Finset ℕ)
+  (i : ℕ) : PartialComb.Band (PartialComb.stepRow (PartialComb.tw ℓ S i) a) (m + PartialComb.flag i S)
+'PartialComb.Band.tooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Band.add_inside {a b : PartialComb.Row} {m : ℤ} (ha : PartialComb.Band a m) (hb : PartialComb.NN b)
+  (sub : ∀ (k : ℤ), 0 < b k → 0 ≤ k ∧ k ≤ m) : PartialComb.Band (a + b) m
+'PartialComb.Band.add_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.Band.spine {a b : PartialComb.Row} {m t : ℤ} (ha : PartialComb.Band a m) (ht : 0 < t)
+  (hb : PartialComb.NN b) (sub : ∀ (k : ℤ), 0 < b k → 0 ≤ k ∧ k ≤ m + 1) :
+  PartialComb.Band (PartialComb.spineRow t a b) (m + 1)
+'PartialComb.Band.spine' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure PartialComb.Supports (n ℓ : ℕ) (S : Finset ℕ) : Prop
+number of parameters: 3
+fields:
+  PartialComb.Supports.band : PartialComb.Band (PartialComb.A (PartialComb.prefixNet ℓ S n) n) (PartialComb.height n S)
+  PartialComb.Supports.nn : PartialComb.NN (PartialComb.B (PartialComb.prefixNet ℓ S n) n)
+  PartialComb.Supports.sub : ∀ (k : ℤ),
+      0 < PartialComb.B (PartialComb.prefixNet ℓ S n) n k → 0 ≤ k ∧ k ≤ PartialComb.height n S + 1
+constructor:
+  PartialComb.Supports.mk {n ℓ : ℕ} {S : Finset ℕ}
+    (band : PartialComb.Band (PartialComb.A (PartialComb.prefixNet ℓ S n) n) (PartialComb.height n S))
+    (nn : PartialComb.NN (PartialComb.B (PartialComb.prefixNet ℓ S n) n))
+    (sub : ∀ (k : ℤ), 0 < PartialComb.B (PartialComb.prefixNet ℓ S n) n k → 0 ≤ k ∧ k ≤ PartialComb.height n S + 1) :
+    PartialComb.Supports n ℓ S
+PartialComb.supports (n ℓ : ℕ) (S : Finset ℕ) (hℓ : 3 ≤ ℓ) : PartialComb.Supports n ℓ S
+'PartialComb.supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.B_support (n ℓ : ℕ) (S : Finset ℕ) (hℓ : 3 ≤ ℓ) (k : ℤ) :
+  0 < PartialComb.B (PartialComb.prefixNet ℓ S (n + 1)) (n + 1) k ↔ 1 ≤ k ∧ k ≤ PartialComb.height n S + 1
+'PartialComb.B_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.faces_support (n ℓ : ℕ) (S : Finset ℕ) (hℓ : 3 ≤ ℓ) (hn : 1 ≤ n) :
+  PartialComb.Band (PartialComb.counts (PartialComb.prefixNet ℓ S n).faces) (PartialComb.height n S)
+'PartialComb.faces_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.height_eq {n : ℕ} {S : Finset ℕ} (hS : S ⊆ Finset.range (n + 1)) : PartialComb.height n S = ↑(n + S.card)
+'PartialComb.height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.count_support (n ℓ : ℕ) (hn : 1 ≤ n) (hℓ : 3 ≤ ℓ) (S : Finset ℕ) (hS : S ⊆ Finset.range (n + 1)) (j : ℕ) :
+  0 < PartialComb.count n ℓ S j ↔ j ≤ n + S.card
+'PartialComb.count_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+PartialComb.interior_iff (n ℓ : ℕ) (hn : 1 ≤ n) (hℓ : 3 ≤ ℓ) (S : Finset ℕ) (hS : S ⊆ Finset.range (n + 1)) (j : ℕ) :
+  (∃ t, j < t ∧ 0 < PartialComb.count n ℓ S t) ↔ j < n + S.card
+'PartialComb.interior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
