@@ -1,0 +1,28 @@
+evidence/061223737768973_CombOrder_kernel 0 CombOrder
+replaying CombOrder
+rc=0 user=0.56 sys=1.38 elapsed=1.96 peakKiB=1479552
+evidence/061225712902936_CombSigns_kernel 0 CombSigns
+replaying CombSigns
+rc=0 user=0.58 sys=1.39 elapsed=1.98 peakKiB=1479572
+evidence/061227711078072_CombFamilies_kernel 0 CombFamilies
+replaying CombFamilies
+rc=0 user=0.57 sys=1.36 elapsed=1.95 peakKiB=1482244
+evidence/061229671770860_CombGraph_kernel 0 CombGraph
+replaying CombGraph
+rc=0 user=0.55 sys=1.31 elapsed=1.87 peakKiB=1482484
+evidence/061231559196575_CombModel_kernel 0 CombModel
+replaying CombModel
+rc=0 user=0.51 sys=1.30 elapsed=1.82 peakKiB=1483520
+evidence/061233390979101_CombSolution_kernel 0 CombSolution
+replaying CombSolution
+rc=0 user=0.53 sys=1.39 elapsed=1.93 peakKiB=1483356
+evidence/061235339014643_CombSupport_kernel 0 CombSupport
+replaying CombSupport
+rc=0 user=0.54 sys=1.33 elapsed=1.88 peakKiB=1484188
+evidence/061237234080328_CombAudit_kernel 0 CombAudit
+replaying CombAudit
+rc=0 user=0.58 sys=1.38 elapsed=1.97 peakKiB=1484068
+evidence/061239218825101_CombContract_kernel 0 CombContract
+replaying CombContract
+rc=0 user=0.48 sys=1.34 elapsed=1.83 peakKiB=1484208
+replaying CombContract with --fresh rc=0 elapsed=79.68 user=77.40 sys=1.41 rssKiB=1632968

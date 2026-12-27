@@ -1,0 +1,4 @@
+{"active_before": {"cpu_slots": 0, "gpu_slots": 0, "memory_bytes": 0, "verification_slots": 0}, "capacity": {"cpu_slots": 6, "gpu_slots": 1, "memory_bytes": 12884901888, "verification_slots": 5}, "event": "admitted", "keeper_pid": 2774520, "lease": "lease-526f848b1060450da99bb2daed2d7bc2.json", "monotonic_ns": 130681840545061, "request": {"cpu_slots": 1, "gpu_slots": 0, "memory_bytes": 3221225472, "verification_slots": 1}, "source": "heavy-admission"}
+rc=0 elapsed=28.27 user=12.80 sys=15.34 rssKiB=1729272
+rc=0 elapsed=79.68 user=77.40 sys=1.41 rssKiB=1632968
+{"event": "payload_exited", "exit_code": 0, "lease": "lease-526f848b1060450da99bb2daed2d7bc2.json", "monotonic_ns": 130789878396435, "source": "heavy-admission"}

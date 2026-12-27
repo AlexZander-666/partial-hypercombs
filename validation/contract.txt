@@ -1,0 +1,32 @@
+def PartialComb.literal : ℕ → ℕ → Finset ℕ → ℕ → ℕ :=
+fun n ℓ S j =>
+  have joints := image joint (range (n + 1));
+  have teeth := {x ∈ range (n + 1) | x ∈ S};
+  have privateSpine := fun i => image (inner (i + 1)) (range (ℓ - 2));
+  have privateTooth := fun i => image (tip i) (range (ℓ - 1));
+  have ground := joints ∪ (range n).biUnion privateSpine ∪ teeth.biUnion privateTooth;
+  have spine := image (fun i => insert (joint i) (insert (joint (i + 1)) (privateSpine i))) (range n);
+  have pendants := image (fun i => insert (joint i) (privateTooth i)) teeth;
+  #({U ∈ ground.powerset | #U = j ∧ ∀ e ∈ spine ∪ pendants, #(U ∩ e) ≤ 1})
+def PartialComb.Original : Prop :=
+∀ (n ℓ : ℕ),
+  1 ≤ n →
+    3 ≤ ℓ →
+      ∀ S ⊆ range (n + 1),
+        ∀ (j : ℕ),
+          1 ≤ j →
+            (∃ k, j < k ∧ 0 < literal n ℓ S k) → literal n ℓ S j ^ 2 ≥ literal n ℓ S (j - 1) * literal n ℓ S (j + 1)
+def PartialComb.Support : Prop :=
+∀ (n ℓ : ℕ), 1 ≤ n → 3 ≤ ℓ → ∀ S ⊆ range (n + 1), ∀ (j : ℕ), 0 < literal n ℓ S j ↔ j ≤ n + #S
+def PartialComb.Signs : Prop :=
+∀ (n ℓ : ℕ) (S : Finset ℕ),
+  3 ≤ ℓ →
+    ∀ (j : ℤ),
+      have a := A (prefixNet ℓ S n) n;
+      have b := B (prefixNet ℓ S n) n;
+      0 ≤ a j ^ 2 - a (j - 1) * a (j + 1) ∧
+        0 ≤ b j ^ 2 - b (j - 1) * b (j + 1) ∧ 0 ≤ 2 * a j * b j - a (j - 1) * b (j + 1) - b (j - 1) * a (j + 1)
+'PartialComb.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartialComb.Original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartialComb.Support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PartialComb.Signs' depends on axioms: [propext, Classical.choice, Quot.sound]

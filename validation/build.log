@@ -1,0 +1,72 @@
+Sun Dec 27 06:12:12 UTC 2026
+Linux aarch64
+Python 3.12.3
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+src/CombAudit.lean: OK
+src/CombContract.lean: OK
+src/CombFamilies.lean: OK
+src/CombGraph.lean: OK
+src/CombModel.lean: OK
+src/CombOrder.lean: OK
+src/CombSigns.lean: OK
+src/CombSolution.lean: OK
+src/CombSupport.lean: OK
+src/lake-manifest.json: OK
+src/lakefile.toml: OK
+src/lean-toolchain: OK
+check.sh: OK
+replay.sh: OK
+reproduce.sh: OK
+audit_source.py: OK
+exact.py: OK
+verify_deps.py: OK
+expected-contract.txt: OK
+expected-types.txt: OK
+exact.json: OK
+LICENSE: OK
+README.md: OK
+CITATION.cff: OK
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f tracked-clean
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404 tracked-clean
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81 tracked-clean
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e tracked-clean
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d tracked-clean
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118 tracked-clean
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474 tracked-clean
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb tracked-clean
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957 tracked-clean
+Cached dependency oleans, not recompiled. Build only the current proof modules.
+All six original tests reproduced byte for byte.
+evidence/061213088612473_CombOrder rc=0 user=1.06 sys=0.32 elapsed=1.39 peakKiB=1729272
+evidence/061214497997316_CombSigns rc=0 user=0.73 sys=0.32 elapsed=1.06 peakKiB=1713476
+evidence/061215577601567_CombFamilies rc=0 user=0.90 sys=0.31 elapsed=1.22 peakKiB=1717996
+evidence/061216816535448_CombGraph rc=0 user=0.67 sys=0.30 elapsed=0.98 peakKiB=1718476
+evidence/061217823184547_CombModel rc=0 user=1.27 sys=0.33 elapsed=1.59 peakKiB=1727728
+evidence/061219439103618_CombSolution rc=0 user=0.71 sys=0.32 elapsed=1.04 peakKiB=1712280
+evidence/061220501878415_CombSupport rc=0 user=0.88 sys=0.30 elapsed=1.18 peakKiB=1727632
+evidence/061221705181861_CombAudit rc=0 user=0.76 sys=0.31 elapsed=1.07 peakKiB=1700764
+evidence/061222801260207_CombContract rc=0 user=0.56 sys=0.29 elapsed=0.86 peakKiB=1711668
+Verified 107 explicit theorems. Axiom union ['Classical.choice', 'Quot.sound', 'propext']
+replaying CombOrder
+rc=0 user=0.56 sys=1.38 elapsed=1.96 peakKiB=1479552
+replaying CombSigns
+rc=0 user=0.58 sys=1.39 elapsed=1.98 peakKiB=1479572
+replaying CombFamilies
+rc=0 user=0.57 sys=1.36 elapsed=1.95 peakKiB=1482244
+replaying CombGraph
+rc=0 user=0.55 sys=1.31 elapsed=1.87 peakKiB=1482484
+replaying CombModel
+rc=0 user=0.51 sys=1.30 elapsed=1.82 peakKiB=1483520
+replaying CombSolution
+rc=0 user=0.53 sys=1.39 elapsed=1.93 peakKiB=1483356
+replaying CombSupport
+rc=0 user=0.54 sys=1.33 elapsed=1.88 peakKiB=1484188
+replaying CombAudit
+rc=0 user=0.58 sys=1.38 elapsed=1.97 peakKiB=1484068
+replaying CombContract
+rc=0 user=0.48 sys=1.34 elapsed=1.83 peakKiB=1484208
+Source hashes unchanged after all checks.
+replaying CombContract with --fresh
+Sun Dec 27 06:14:00 UTC 2026

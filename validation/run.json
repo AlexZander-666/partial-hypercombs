@@ -1,0 +1,117 @@
+{
+  "arch": "aarch64",
+  "build_log_sha256": "45fe1646e7fea1d11292aba07722fa28ad878d1adcd57ec4857ae235237543cf",
+  "claims": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "canonical_declaration": "PartialComb.Original",
+      "claim_id": "partial-comb-lc",
+      "lean_file": "src/CombSolution.lean",
+      "natural_statement": "For every n >= 1, ell >= 3 and subset S of the n+1 joints of an ell-uniform linear spine with n edges, attach one ell-edge at each joint in S with fresh private vertices. If c_j counts size-j sets meeting every edge in at most one vertex, c_j^2 >= c_(j-1) c_(j+1) for every j >= 1 with a larger occupied index.",
+      "proof_declaration": "PartialComb.task26",
+      "statement_hash": "c71256f0f30e50d780f3b12c779221bedfcf388fa5c4d8d77a420c54d19cb2d5"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "canonical_declaration": "PartialComb.Support",
+      "claim_id": "partial-comb-support",
+      "lean_file": "src/CombSupport.lean",
+      "natural_statement": "In the same construction for all n >= 1, ell >= 3, S a subset of the n+1 joints and natural j, the original count is positive if and only if j <= n + |S|.",
+      "proof_declaration": "PartialComb.count_support",
+      "statement_hash": "d5d95afd19ac0680e9bce85628d6c03824cb04698f85d3646ada8c8b9e2084e6"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "canonical_declaration": "PartialComb.Signs",
+      "claim_id": "partial-comb-rows",
+      "lean_file": "src/CombSolution.lean",
+      "natural_statement": "For every prefix length n >= 0, ell >= 3, finite S of natural indices restricted to the prefix, and integer index j, the last-joint absent and present rows have nonnegative individual and mixed differences as in the paper.",
+      "proof_declaration": "PartialComb.all_signs",
+      "statement_hash": "7a3ef19d2e5ba240b521ab00e18ac046fd5c9944871e146d1ec05f22612b0b3d"
+    }
+  ],
+  "clean_build": true,
+  "command": "bash reproduce.sh and optional fresh replay as in README.md",
+  "dependency_commits": {
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+  },
+  "evidence": {
+    "build.log": "45fe1646e7fea1d11292aba07722fa28ad878d1adcd57ec4857ae235237543cf",
+    "contract.txt": "f5483cd0ad74943de171a92c2ae4152ee63acae730c922b0b63c4850565f9134",
+    "kernel.log": "726b84a8257fe1141e453a1af1c20d85fdacc2b262a84412c79fbfa2de903587",
+    "replays": "1802330f1d631d1275e56c2df5ad0c7d7025d37798fc27a89412272222307ea0",
+    "resources.log": "927135428548fab8a0741731ab76276789ef22b97db09941aebe996011d8f34f",
+    "runs": "49016f7b7df3c26b8e3d4231bb6ab43cc6fef82867473461d087c73a3b2bd175",
+    "types.txt": "4bf0e53bb923ba4620e221611c88b2d47d0ffe56808cf6da5f913b2a06e5debd"
+  },
+  "exit_code": 0,
+  "external_computational_certificate": {
+    "depends_on_external_certificate": false,
+    "status": "PASS"
+  },
+  "host": "spark-8f40",
+  "kernel_log": "validation/kernel.log",
+  "kernel_log_sha256": "726b84a8257fe1141e453a1af1c20d85fdacc2b262a84412c79fbfa2de903587",
+  "local_replay_modules": [
+    "CombOrder",
+    "CombSigns",
+    "CombFamilies",
+    "CombGraph",
+    "CombModel",
+    "CombSolution",
+    "CombSupport",
+    "CombAudit",
+    "CombContract"
+  ],
+  "project_module_count": 9,
+  "project_source_sha256": {
+    "CITATION.cff": "5d50c21c6994b0ff7bec12491794f306b09c2e8c8fa805c49c11287327db77a3",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "README.md": "aa86070805137304d08bf3b9bd48823468849494321bf23c79b1207abc679879",
+    "SOURCE.sha256": "5611f266b2ef1ff3f7b5e1218775d8d59f1765ff95cdd03689cbbb1a9382669b",
+    "audit_source.py": "0c3fd95b9bd4bbaf62274bd8d89e8fa49b65528fb25da14abb3bb8f72d7291dc",
+    "check.sh": "a14ae576a69421280a015a29ef6847a3ca0ae14a1b7172f88c51d93249dc6c7a",
+    "exact.json": "b8e7176aeb940765c6561bf6b0fcfc4efa5bf81169e9a26df23b61dea01146d6",
+    "exact.py": "edb0ddaa5e731cb4d10cceb6fc3bdb2352b383362f0c5a2184b766bd4025c12f",
+    "expected-contract.txt": "f5483cd0ad74943de171a92c2ae4152ee63acae730c922b0b63c4850565f9134",
+    "expected-types.txt": "4bf0e53bb923ba4620e221611c88b2d47d0ffe56808cf6da5f913b2a06e5debd",
+    "replay.sh": "9a5f4b1dc65cb831bd1b9431c0cefca1961d7a9d3a541e381eb94de96d19d366",
+    "reproduce.sh": "2fc6172aba9ce6c5d89b33275cd5ee523358e9cb00595db2d962a58d6fbf4ada",
+    "src/CombAudit.lean": "0d145b60cbcd59aa4e85e3c97fb52267bffa3824e00b2135dfb71af824b35d66",
+    "src/CombContract.lean": "6a6c41367d207b0b904150b3f51e5fa3e6f92dd061625e37a8c266a9c479f071",
+    "src/CombFamilies.lean": "374000dd5fb386c09b03dcf6ea95338643fc026c1d2194e6b389209a3a8b32a1",
+    "src/CombGraph.lean": "5500ddb1345eef5d84f6b1bd7880cfea587c40a4bfc7cb7e7f02430ae330f8fe",
+    "src/CombModel.lean": "14dded820221a3b0fecb8c144c679d7c40d8291a5095eefc94fe3b1b6c661418",
+    "src/CombOrder.lean": "a7f78f8086336007f8153f9ba2038cd02c90af3305d5036bbf3cfc00ae0854fd",
+    "src/CombSigns.lean": "3f24e361587009d379d3806e49df578479edb35ea7c6e6cb30128bbe15b86272",
+    "src/CombSolution.lean": "3afeee06b3e1a229be7d62b925e3eddda31993df64e65c0a03b7c88d2f1a0267",
+    "src/CombSupport.lean": "1bf3f2c8c0c4929326907d86b85879b183fbfa968676eb749545fb5fa972f5d2",
+    "src/lake-manifest.json": "5146a63614fb30b124bbcecb7b13d5bc97106be5009c596f5721a760d330f785",
+    "src/lakefile.toml": "d0d0c323256e591f00359469cf36287bf5e80b2fb27b3afbe0869ea58afe0404",
+    "src/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "verify_deps.py": "0fbce6e717e8c556c353f67b9bd0306cf3d467547ebc677ef04ea5904e69f216"
+  },
+  "schema": "spark-local-lean-v1",
+  "source_commit": "2422e7fd20bda6a970a35b4214c315524512ca10",
+  "source_repo": "AlexZander-666/partial-hypercombs"
+}
