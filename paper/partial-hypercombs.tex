@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{RGB}{20,68,100}
+\usepackage[colorlinks,allcolors=ink,pdftitle={Log-concavity for uniform linear hypercombs with missing teeth},pdfauthor={Bowen Zuo and Xiaojuan Luo}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\bef}{\preceq}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\git}[3]{\href{https://github.com/#1/blob/#2/#3}{\texttt{#1}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\bfseries Log-concavity for uniform linear hypercombs\\ with missing teeth}
+\author{Bowen Zuo \qquad Xiaojuan Luo\\[4pt]
+\small East China University of Science and Technology\\
+\small Correspondence to Xiaojuan Luo, \texttt{luoxj@ecust.edu.cn}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Start with a uniform linear hypercomb of edge size at least three and delete any subset of its teeth together with their private vertices. We prove that the numbers of strong independent sets, indexed by size, form a log-concave sequence. The proof compares two rows of coefficients by their order-two minors. The auxiliary row combines the count with the last joint absent and the count with it present after removing its factor of $x$. A decomposition of the term linear in the next tooth weight makes the same comparison work whether the tooth is present or absent.
+\end{abstract}
+
+\section{The statement and its scope}
+Fix integers $n\ge1$ and $\ell\ge3$. Take distinct joints $v_0,\ldots,v_n$.
+Spine edge $i$ contains $v_{i-1},v_i$ and $\ell-2$ private vertices for $1\le i\le n$.
+For $S\subseteq\{0,\ldots,n\}$, attach at each $i\in S$ a tooth consisting of $v_i$ and $\ell-1$ private vertices. All private vertices are distinct and different from the joints. These edges and their vertices form the entire hypergraph. A set is a \emph{strong independent set} if it meets each edge in at most one vertex.
+
+\begin{thm}\label{thm}
+Let $c_j$ count the strong independent sets of size $j$. For every choice of $n,\ell,S$ as above, $c_j>0$ exactly for $0\le j\le n+|S|$, and
+\[
+ c_j^2\ge c_{j-1}c_{j+1}\qquad(1\le j<n+|S|).
+\]
+\end{thm}
+
+For the support, each chosen vertex uses at least one edge, and two chosen vertices cannot use the same edge. Conversely, choose a private vertex from each edge. All subsets of this set are admissible. This proves the support assertion, including the case of one bare spine edge, where there is no interior index.
+
+Galvin and Sharpe \cite[Theorem 1.7, Note 1.9 and Question 1.10]{GS} study the full comb and more general linear hypertrees. Baylar \cite[Proposition 5.2, Corollary 6.2 and Section 7]{B} discusses selective attachments. The degree-two criterion applies when only end teeth occur. A tooth at an internal joint gives that joint degree three. Theorem~\ref{thm} addresses a specific coefficient question suggested by this distinction. It makes no assertion about the zeros or general linear hypertrees.
+
+\section{What changes when teeth are omitted}
+Write $q=\ell-2$ and $t_i=(q+1)\mathbf{1}_{i\in S}$. Full combs have constant positive tooth weight. For these, eventual strict log-concavity at each fixed positive pair of weights is treated in \cite[Theorem 1]{E}. All-length results for full combs appear in \cite{K,H,M}. In particular \cite[Theorem 2]{M} allows the spine weights to vary with a common tooth weight at least two. The varying-tooth criterion in \cite{H} uses a path whose edges represent the joints and whose internal vertices represent the spine edges. Its weighted adjacency matrix has edge entries $1/\sqrt{t_i}$ and must have spectral radius at most $\sqrt3$. A zero weight is outside this hypothesis. Replacing it by $\varepsilon>0$ gives a Rayleigh quotient $1/\sqrt{\varepsilon}$ on the unit vector with equal positive entries at the ends of that edge and zero elsewhere, so this criterion cannot be continued to zero in that way.
+
+Some deletions can be absorbed by relabelling. There are also patterns outside both comparisons. For $n=4$ and $S=\{1,3\}$, the two degree-three joints share no edge, whereas in a full comb with exactly two such joints they share a spine edge.
+
+Put $D_i=1+t_i x$. If $R$ runs over strong independent sets of the bare spine, the polynomial for the decorated spine is
+\[
+ \sum_R x^{|R|}\prod_{i:v_i\notin R}D_i .
+\]
+This is the specialization of the nonuniform pendant formula in \cite{P,I} with no attachment at any private spine vertex. Indeed the new choices are independent at the unselected joints. We use this counting principle without assigning any novelty to it.
+
+On the prefix ending at $v_i$, let $A_i$ and $B_i$ be the size generating polynomials with $v_i$ absent and present, respectively. We have
+\begin{equation}\label{update}
+ A_0=D_0,\quad B_0=x,\qquad
+ A_{i+1}=D_{i+1}\big((1+qx)A_i+B_i\big),\quad B_{i+1}=xA_i .
+\end{equation}
+Selecting the new joint forbids the old one and all the new private vertices. Without the new joint, a private spine vertex is possible exactly when the old joint was absent. There are $q$ choices in that case. Independently, the new tooth permits zero or one of its private vertices. Restriction to the old prefix and the labels of the new selections recover every choice, so the multiplicities in \eqref{update} are exact. In particular $c_j=[x^j](A_n+B_n)$.
+
+\section{A comparison of coefficient rows}
+Extend each coefficient row by zero to $\Z$. Put $(LX)_k=X_{k-1}$. For nonnegative rows write
+\[
+ X\bef Y \quad\Longleftrightarrow\quad X_iY_k\ge X_kY_i\quad(i<k).
+\]
+Simultaneous shifts preserve the relation. With one side fixed we may take nonnegative linear combinations on the other side.
+
+\begin{lem}\label{trans}
+If $X\bef Y\bef Z$ and $Y$ is nonzero, then $X\bef Z$.
+\end{lem}
+\begin{proof}
+Fix $i<k$. If $Y_i>0$, then
+$X_kZ_iY_i\le X_iY_kZ_i\le X_iY_iZ_k$. If $Y_k>0$, then
+$X_kZ_iY_k\le X_kY_iZ_k\le X_iY_kZ_k$. Cancel the positive factor.
+If both entries vanish, take $h$ with $Y_h>0$. For $h<k$ we get
+$X_kY_h\le X_hY_k=0$. Otherwise $h>i$ gives $Y_h Z_i\le Y_i Z_h=0$.
+In either case $X_k Z_i=0$.
+\end{proof}
+
+Use the notation
+\[
+ [X,Y]_k=X_kY_{k+1}-X_{k+1}Y_k,\qquad
+ \Delta_k(X)=[X,LX]_k=X_k^2-X_{k-1}X_{k+1}.
+\]
+Thus $X\bef LX$ implies log-concavity. We now suppress the prefix index, using subscripts on rows for coefficient indices. Write $U=A_i$ and $B_i=LV$, so $V=1$ initially and $V=A_{i-1}$ thereafter. Set
+\[
+ W=qU+V,\qquad F=U+LW,\qquad P=F+tLF,\qquad t=t_{i+1}.
+\]
+By \eqref{update} the next pair of endpoint rows is $(P,LU)$, so the next auxiliary row is $W'=qP+U$.
+
+\begin{lem}\label{step}
+At every prefix $U,W$ have the same positive support $[0,m]\cap\Z$ for some $m\ge0$, and
+\begin{equation}\label{inv}
+ W\bef U\bef LW .
+\end{equation}
+\end{lem}
+\begin{proof}
+Initially $U=1+t_0x$ and $W=qU+1$. Their supports agree. The only potentially nonzero minor for $W\bef U$ is $(q+1)t_0-qt_0=t_0$. Also $U\bef LW$, since $U$ ends at or before index one and $LW$ begins at one.
+
+Assume the assertion for the present prefix. The row $F$ is positive exactly from $0$ to $m+1$. The rows $P,W'$ are positive exactly from $0$ to $d=m+1+\mathbf1_{t>0}$, since $q\ge1$. In particular every intermediate row used below is nonzero. By addition, shifting, and Lemma~\ref{trans},
+\begin{align}
+ W\bef U\bef F\bef LW\bef LU\bef LF,\label{chain}\\
+ F\bef P\bef LF\bef LP.\label{chain2}
+\end{align}
+Indeed $F$ lies between $U$ and $LW$, and shifting $U\bef F$ gives the last comparison of \eqref{chain}. The second line follows by putting $P$ between $F$ and $LF$ and shifting $F\bef P$. Thus $U\bef P$, so $W'=qP+U\bef P$.
+
+It remains to prove $P\bef LW'$. Fix $k\in\Z$ and put
+$R=[F,L^2F]_k$ and $E=[LU,LF]_k$. Expanding $q[P,LP]_k+[P,LU]_k$ gives
+\begin{equation}\label{exp}
+ [P,LW']_k=q\Delta_k(F)+[F,LU]_k+t(qR-E)+qt^2\Delta_{k-1}(F).
+\end{equation}
+The minus sign comes from $[LF,LU]_k$. Using $F=U+LW$ twice gives
+\begin{align*}
+ R-E
+ &= (F_{k-1}-U_{k-1})F_k-F_{k+1}F_{k-2}+U_kF_{k-1}\\
+ &= \big(W_{k-2}F_k-W_kF_{k-2}\big)
+   +\big(U_kF_{k-1}-U_{k+1}F_{k-2}\big).
+\end{align*}
+The first bracket is nonnegative by $W\bef F$. The second is $[U,L^2F]_k$, nonnegative because $U\bef F\bef LF\bef L^2F$. The same chain gives $R\ge0$. Hence
+\[
+ qR-E=(q-1)R+(R-E)\ge0 .
+\]
+All other terms in \eqref{exp} are nonnegative by \eqref{chain}. This includes $q=1$ and allows $t=0$.
+
+Finally take $i<k$. If $P_k(LW')_i=0$ there is nothing to check. Otherwise $1\le i<k\le d$. Both rows are positive throughout this interval. Multiplying the adjacent comparisons from $i$ to $k-1$ and cancelling the positive intermediate factors proves $P_i(LW')_k\ge P_k(LW')_i$. This proves \eqref{inv} at the next prefix.
+\end{proof}
+
+\section{The endpoint rows and their sum}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+For rows $X,Y$ the mixed term in $\Delta_j(X+Y)$ is
+\[
+ 2X_jY_j-X_{j-1}Y_{j+1}-Y_{j-1}X_{j+1}
+   =[X,LY]_j+[Y,LX]_j .
+\]
+For $(1+t_0 x,x)$ both individual differences are nonnegative, and the mixed term is zero except possibly at $j=1$, where it equals $2t_0$.
+For any subsequent pair $(X,Y)=(P,LU)$, the comparisons in the proof of Lemma~\ref{step} give
+\[
+ P\bef LP,\qquad LU\bef L^2U,\qquad
+ P\bef LF\bef L^2U,\qquad LU\bef LP .
+\]
+Here the last two comparisons use the shifts of $F\bef LU$ and $U\bef P$, respectively. Thus $\Delta_j(X)$, $\Delta_j(Y)$ and the mixed term are separately nonnegative for every $j$. Their sum gives the required inequality on the last prefix.
+\end{proof}
+
+\paragraph{Formal verification.}
+The Lean 4 development defines the count by filtering the powerset of the labelled vertex set. In the namespace \texttt{PartialComb}, the declarations \texttt{prefix\_pts}, \texttt{prefix\_edges} and \texttt{resume\_count} identify this count with the prefix model. The declarations \texttt{all\_signs}, \texttt{count\_support} and \texttt{task26} give the three signs, the exact support and the inequality. The formal proof of the passage from adjacent indices uses $P\bef LP$ and positivity at the required shifted index. The finite tests play no role in the theorem.
+
+\paragraph{Contributions.}
+Bowen Zuo provided the ideas, decisions and methods and coordinated the research. Xiaojuan Luo supervised the research direction. AI assisted with writing code and related work, including proof development, exposition and verification.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{B} L. Baylar, \emph{Real-Rootedness via Pendant Extensions and Clique Graphs}, \href{https://arxiv.org/abs/2612.40931v1}{arXiv:2612.40931v1}, 21 December 2026.
+\bibitem{GS} D. Galvin and C. Sharpe, \href{https://academicweb.nd.edu/~dgalvin1/pdf/journal/linear-hyperpaths_J.pdf}{Independent set sequence of some linear hypertrees}, Australas. J. Combin. \textbf{94} (2026), 93--121.
+\bibitem{H} H. Huilgolkar, \emph{Strong independent sets in a uniform linear hypercomb are log-concave}, \git{hrishikeshio/math-proof-collection}{cb870bb5387c33c7ae728b7058b619e1aa679651}{hypercomb-independence/log-concavity.md}, 5 December 2026.
+\bibitem{I} Infinilux, \emph{Nonuniform pendant-edge transform for strong independence polynomials}, \git{Infinilux/xiaoti-kuangzuo}{1dd24a52f6f572a4589501a0ac9c4e235a0b917e}{adjacent-math/pendant-hypergraph-independence/paper/NonuniformPendantTransform.md}, snapshot of 27 December 2026.
+\bibitem{K} Knowledge Sense, \emph{Zeros of the independence polynomials of uniform linear hypercombs}, \git{KnowledgeSense/math}{91f1bdd2a10abeb28acc742ce3ee884874caf124}{preprints/Zeros-of-the-Independence-Polynomials-of-Uniform-Linear-Hypercombs-October-9-2026/article.pdf}, 14 October 2026.
+\bibitem{P} Matthew-Eucaristo, \emph{A pendant transform for nonuniform attachments}, \git{Matthew-Eucaristo/math-problems}{150bb6bbddba07da50b45188cf1e45233f9c3e49}{problems/nonuniform-pendant-transform/README.md}, 26 December 2026.
+\bibitem{M} melt-sanna, \emph{Strict log-concavity for linear hypercombs of every length}, \git{melt-sanna/lean-math-research}{473f91d237cb35579f5394fc8d2eb1fdc486c01d}{papers/hypercomb/hypercomb.pdf}, 29 November 2026.
+\bibitem{E} OpenAI Codex GPT-6-Astra, \emph{Eventual strict log-concavity of weighted linear hypercombs}, \href{https://aixiv.science/abs/aixiv.260910.000002}{aiXiv:260910.000002}, version 1.0, 10 September 2026.
+\end{thebibliography}
+\end{document}
